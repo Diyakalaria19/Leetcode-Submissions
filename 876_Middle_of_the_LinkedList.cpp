@@ -11,8 +11,8 @@ struct ListNode {
      ListNode(int x, ListNode *next) : val(x), next(next) {}
  };
  
-
-class Solution {
+//SOLUTION 1
+/*class Solution {
 public:
     ListNode* middleNode(ListNode* head) {
         int count=0;
@@ -31,5 +31,33 @@ public:
         }
         return tempmid;
         
+    }
+};*/
+
+
+//SOLUTION 2
+class Solution {
+public:
+    ListNode* middleNode(ListNode* head) {
+        ListNode* slow=head;
+        ListNode* fast=head;
+
+        //this below loop will not work for even number of nodes becuase fast will stop at second last node due to while's second condtion and hence slow will not give us middle, it will stop one place before middle
+        // while(fast->next!=nullptr && fast->next->next!=nullptr){
+        //     fast=fast->next->next;
+        //     slow=slow->next;
+        // }
+
+        while(fast->next!=nullptr){
+            if(fast->next->next==nullptr){
+                fast=fast->next;
+                slow=slow->next;
+            }
+            else{
+                fast=fast->next->next;
+                slow=slow->next;
+            }
+        }
+        return slow;
     }
 };
